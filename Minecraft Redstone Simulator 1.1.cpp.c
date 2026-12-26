@@ -433,7 +433,9 @@ void ResizeWindow(int length)//初始化或改变窗口大小
 	if(!isInited)
 	{
 		setcaption("Minecraft Redstone Simulator");
+#ifdef _WIN32
 		SetProcessDPIAware();//避免Windows缩放造成模糊
+#endif
 		initgraph(width*blockSideLength, height*blockSideLength+heightOfInventory, INIT_RENDERMANUAL | INIT_NOFORCEEXIT);
 		setfont(blockSideLength/2, 0, "Consolas");
 		setbkmode(TRANSPARENT);//默认设置为无背景字体
